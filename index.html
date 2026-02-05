@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-Vue 完整链路测试</title>
+</head>
+
+<body>
+  <div id="app"></div>
+
+  <script type="text/template" id="template">
+    <div>Counter: {{counter.value}}</div>
+    <button @click="add">click</button>
+    <div v-for="item in list">{{item.name}}</div>
+  </script>
+
+  <script type="module">
+    import { createApp } from './src/runtime/creatapp.js'
+    import { ref } from './src/reactive/ref.js'
+    import { reactive } from './src/reactive/reactive.js'
+
+    createApp({
+      template: `#template`,
+      setup() {
+        // ✅ 使用 ref 包装原始值
+        const counter = ref(0);
+        const list = reactive([{
+          name: 1
+        }, {
+          name: 2
+        }])
+
+        const add = () => {
+          counter.value++;  // ref 需要通过 .value 修改
+          console.log('counter:', counter.value);
+        };
+
+        return {
+          counter,  // 返回 ref，模板会自动解包
+          add,
+          list
+        }
+      }
+    }).mount('#app')
+  </script>
+</body>
+
+</html>
